@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Read and write NFC tags from Chrome on Android.">
+  <meta name="color-scheme" content="light dark">
+  <title>NFC Web</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="signal" aria-hidden="true"><i></i><i></i><i></i></span>
+      <h1>NFC Web</h1>
+      <p>Read and write NFC tags with your phone.</p>
+    </header>
+
+    <div class="card">
+      <div class="switch" role="group" aria-label="NFC mode">
+        <button type="button" id="read-mode" aria-pressed="true" aria-controls="read-panel">Read</button>
+        <button type="button" id="write-mode" aria-pressed="false" aria-controls="write-panel">Write</button>
+      </div>
+
+      <section id="read-panel" aria-labelledby="read-heading">
+        <h2 id="read-heading">Read a tag</h2>
+        <p>Start scanning, then hold a tag against the back of your phone.</p>
+        <button type="button" class="primary" id="scan" disabled>Start scanning</button>
+        <div id="result" hidden>
+          <h3>Tag records</h3>
+          <p id="serial" hidden></p>
+          <p id="empty" hidden>This tag has no NDEF records.</p>
+          <ul id="records"></ul>
+        </div>
+      </section>
+
+      <section id="write-panel" aria-labelledby="write-heading" hidden>
+        <h2 id="write-heading">Write a tag</h2>
+        <form id="write-form">
+          <label for="record-type">Record type</label>
+          <select id="record-type">
+            <option value="url">Link</option>
+            <option value="text">Text</option>
+          </select>
+          <div id="url-field">
+            <label for="link">Link URL</label>
+            <input id="link" type="url" placeholder="https://example.com" required
+              inputmode="url" autocapitalize="off" spellcheck="false">
+          </div>
+          <div id="text-field" hidden>
+            <label for="text">Text</label>
+            <textarea id="text" rows="3" disabled required></textarea>
+          </div>
+          <p id="overwrite">Writing replaces any existing content on the tag.</p>
+          <button class="primary" id="write" aria-describedby="overwrite" disabled>Write to tag</button>
+        </form>
+      </section>
+      <div class="feedback">
+        <p id="status" role="status"></p>
+        <button type="button" class="secondary" id="cancel" hidden>Cancel</button>
+      </div>
+      <noscript><p class="feedback">Enable JavaScript to use NFC Web.</p></noscript>
+    </div>
+
+    <footer>
+      <p>Use Chrome on an NFC-enabled Android phone with a compatible NDEF tag.</p>
+      <a href="https://github.com/felickz/nfc-web">View source on GitHub</a>
+    </footer>
+  </main>
+</body>
+</html>
