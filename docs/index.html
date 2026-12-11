@@ -40,18 +40,80 @@
         <form id="write-form">
           <label for="record-type">Record type</label>
           <select id="record-type">
-            <option value="url">Link</option>
-            <option value="text">Text</option>
+            <optgroup label="Basic">
+              <option value="url">Link</option>
+              <option value="text">Text</option>
+            </optgroup>
+            <optgroup label="Contact">
+              <option value="phone">Phone number</option>
+              <option value="email">Email</option>
+              <option value="sms">SMS message</option>
+              <option value="contact">Contact card</option>
+            </optgroup>
+            <optgroup label="Network and location">
+              <option value="wifi">Wi-Fi network</option>
+              <option value="location">Location</option>
+            </optgroup>
           </select>
-          <div id="url-field">
+          <fieldset data-record="url">
             <label for="link">Link URL</label>
-            <input id="link" type="url" placeholder="https://example.com" required
+            <input id="link" name="value" type="url" placeholder="https://example.com" required
               inputmode="url" autocapitalize="off" spellcheck="false">
-          </div>
-          <div id="text-field" hidden>
+          </fieldset>
+          <fieldset data-record="text" hidden disabled>
             <label for="text">Text</label>
-            <textarea id="text" rows="3" disabled required></textarea>
-          </div>
+            <textarea id="text" name="value" rows="3" required></textarea>
+          </fieldset>
+          <fieldset data-record="phone" hidden disabled>
+            <label for="phone">Phone number</label>
+            <input id="phone" name="phone" type="tel" placeholder="+1 202 555 0142" required>
+          </fieldset>
+          <fieldset data-record="email" hidden disabled>
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" required>
+            <label for="subject">Subject (optional)</label>
+            <input id="subject" name="subject" type="text">
+            <label for="email-body">Message (optional)</label>
+            <textarea id="email-body" name="body" rows="3"></textarea>
+          </fieldset>
+          <fieldset data-record="sms" hidden disabled>
+            <label for="sms-phone">Phone number</label>
+            <input id="sms-phone" name="phone" type="tel" placeholder="+1 202 555 0142" required>
+            <label for="sms-body">Message (optional)</label>
+            <textarea id="sms-body" name="body" rows="3"></textarea>
+          </fieldset>
+          <fieldset data-record="contact" hidden disabled>
+            <label for="first-name">First name</label>
+            <input id="first-name" name="firstName" type="text">
+            <label for="last-name">Last name</label>
+            <input id="last-name" name="lastName" type="text">
+            <label for="contact-phone">Phone number (optional)</label>
+            <input id="contact-phone" name="phone" type="tel">
+            <label for="contact-email">Email address (optional)</label>
+            <input id="contact-email" name="email" type="email">
+          </fieldset>
+          <fieldset data-record="wifi" hidden disabled>
+            <label for="ssid">Network name (SSID)</label>
+            <input id="ssid" name="ssid" type="text" autocapitalize="off" spellcheck="false" required>
+            <label for="wifi-security">Security</label>
+            <select id="wifi-security" name="security">
+              <option value="wpa2">WPA2 Personal</option>
+              <option value="open">Open</option>
+            </select>
+            <div id="wifi-password-field">
+              <label for="wifi-password">Wi-Fi password</label>
+              <input id="wifi-password" name="password" type="password" autocomplete="off" required>
+            </div>
+            <p class="field-note">Anyone who scans this tag can read the Wi-Fi credentials.</p>
+          </fieldset>
+          <fieldset data-record="location" hidden disabled>
+            <label for="latitude">Latitude</label>
+            <input id="latitude" name="latitude" type="number" step="any" min="-90" max="90"
+              inputmode="decimal" placeholder="38.8977" required>
+            <label for="longitude">Longitude</label>
+            <input id="longitude" name="longitude" type="number" step="any" min="-180" max="180"
+              inputmode="decimal" placeholder="-77.0365" required>
+          </fieldset>
           <p id="overwrite">Writing replaces any existing content on the tag.</p>
           <button class="primary" id="write" aria-describedby="overwrite" disabled>Write to tag</button>
         </form>

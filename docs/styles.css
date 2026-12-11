@@ -107,6 +107,7 @@ button:disabled { cursor: default; opacity: .6; }
 }
 
 section { padding: 0 clamp(.85rem, 4vw, 1.5rem) 1.5rem; }
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 label { display: block; margin: 1rem 0 .35rem; font-weight: 600; }
 
 input, select, textarea {
@@ -121,7 +122,7 @@ input, select, textarea {
 }
 
 textarea { resize: vertical; }
-#overwrite { margin-top: .75rem; font-size: .875rem; }
+.field-note, #overwrite { margin-top: .75rem; font-size: .875rem; }
 
 .primary, .secondary {
   border: 1px solid var(--accent);

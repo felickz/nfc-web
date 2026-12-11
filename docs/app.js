@@ -7,9 +7,10 @@ const scan = byId("scan");
 const write = byId("write");
 const cancel = byId("cancel");
 const status = byId("status");
+const writeForm = byId("write-form");
 const recordType = byId("record-type");
-const link = byId("link");
-const message = byId("text");
+const recordFields = writeForm.querySelectorAll("[data-record]");
+const wifiSecurity = byId("wifi-security");
 const supported = window.isSecureContext && typeof window.NDEFReader === "function";
 
 let active;
@@ -22,6 +23,8 @@ function updateStatus(text, error = false) {
 function updateControls() {
   scan.disabled = write.disabled = !supported || Boolean(active);
   cancel.hidden = !active;
+  recordType.disabled = Boolean(active);
+  updateFields();
 }
 
 function endOperation() {
@@ -43,9 +46,12 @@ function switchMode(mode) {
 }
 
 function updateFields() {
-  const isLink = recordType.value === "url";
-  byId("url-field").hidden = link.disabled = !isLink;
-  byId("text-field").hidden = message.disabled = isLink;
+  for (const fields of recordFields) {
+    fields.hidden = fields.dataset.record !== recordType.value;
+    fields.disabled = fields.hidden || Boolean(active);
+  }
+  const open = wifiSecurity.value === "open";
+  byId("wifi-password-field").hidden = byId("wifi-password").disabled = open;
 }
 
 function showTag({ serialNumber, message: tag }) {
@@ -121,7 +127,12 @@ async function runNfc(action, record) {
 
 readMode.addEventListener("click", () => switchMode("read"));
 writeMode.addEventListener("click", () => switchMode("write"));
-recordType.addEventListener("change", updateFields);
+writeForm.addEventListener("change", (event) => {
+  if (event.target === recordType || event.target === wifiSecurity) {
+    updateFields();
+    if (supported) updateStatus("");
+  }
+});
 scan.addEventListener("click", () => {
   byId("result").hidden = true;
   void runNfc("read");
@@ -132,23 +143,21 @@ cancel.addEventListener("click", () => {
   trigger.focus();
   updateStatus("NFC operation canceled.");
 });
-byId("write-form").addEventListener("submit", (event) => {
+writeForm.addEventListener("submit", (event) => {
   event.preventDefault();
   if (!supported || active) return;
 
-  const field = recordType.value === "url" ? link : message;
+  const fields = Object.fromEntries(new FormData(writeForm));
   let record;
   try {
-    record = makeRecord(recordType.value, field.value, document.documentElement.lang);
+    record = makeRecord(recordType.value, fields, document.documentElement.lang);
   } catch (error) {
-    field.focus();
     updateStatus(error.message, true);
     return;
   }
   void runNfc("write", record);
 });
 
-updateFields();
 updateControls();
 if (!supported) {
   updateStatus("Web NFC is unavailable here. Open this HTTPS page in Chrome on an NFC-enabled Android phone.");
