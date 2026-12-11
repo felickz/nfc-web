@@ -16,7 +16,7 @@ Open the site in Chrome on an NFC-enabled Android phone. Turn on NFC in Android 
 
 From the repository root, run `python3 -m http.server 8765 --directory docs` and open `http://localhost:8765` to check the interface. Physical NFC testing requires a compatible phone and the HTTPS site.
 
-Run `node --test` with Node.js 22 or newer to check record creation, validation, and decoding. GitHub Pages serves the `docs/` directory from `main`.
+Run `node --test` with Node.js 22 or newer to check record creation, validation, and decoding. The GitHub Actions workflow runs the tests and deploys `docs/` to GitHub Pages on pushes to `main`.
 
 ## License and security
 
